@@ -4,6 +4,12 @@ All notable changes are recorded here, following [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+- Feedback page: every sign-off question as Accept or Needs a change, notes on any page, company facts and an overall decision, sent as one WhatsApp message. A Suggest a change button on every page opens it with that page selected.
+
+### Changed
+- The client is no longer named on the site or in the documents; a [Company name] placeholder is shown until the client supplies the name (ADR 0007).
+
 ### Changed
 - A stale stock count is refused at approval by a tested rule (`countStillMatches`), and saved demo data with malformed recalls or counts is replaced.
 - The compliance page describes the review that happens today accurately.

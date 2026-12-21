@@ -6,7 +6,7 @@
 
 ## Scope statement
 
-The project delivers a subscription platform that helps retailers keep expired and recalled stock off their shelves, verify stock counts and prove who checked and authorised each step, across one store or many. It is built by Levels Enterprises for Midnight Crew Group (Pty) Ltd, who will offer it to retailers. The current phase delivers a working prototype and partner pages on GitHub Pages for the client to accept or change (gate G1); later phases are held as planning packages until G1 confirms the scope.
+The project delivers a subscription platform that helps retailers keep expired and recalled stock off their shelves, verify stock counts and prove who checked and authorised each step, across one store or many. It is built by Levels Enterprises for the client, who will offer it to retailers. The current phase delivers a working prototype and partner pages on GitHub Pages for the client to accept or change (gate G1); later phases are held as planning packages until G1 confirms the scope.
 
 **In scope:** the prototype and partner pages; requirements and design; the production platform; quality and security assurance; legal and data protection work; hosting and operations; the pilot and rollout; project management.
 **Out of scope:** the client's own sales and marketing to retailers; contracts and pricing decisions (supplied by the client, kept outside this repository); hardware for stores; changes to retailers' own point-of-sale or stock systems (only the connection to them is in scope, per client).
@@ -37,10 +37,11 @@ Status: **Done** (with evidence) · **In progress** · **Planned** · **Planning
   - 2.4 Demo data set - Done
   - 2.5 Design system (tokens, components, responsive layout) - Done
   - 2.6 Prototype revisions from client feedback - Planning package
+  - 2.7 Feedback page with WhatsApp sending - Done
 - **3 Requirements and design**
   - 3.1 Requirements with acceptance tests - Done (prototype level)
   - 3.2 Flowcharts - Done
-  - 3.3 Architecture decision records - In progress (ADR 0006 proposed)
+  - 3.3 Architecture decision records - In progress (ADR 0006 still proposed)
   - 3.4 Production data model and access rules - Planning package
   - 3.5 Data protection impact assessment - Planning package
   - 3.6 Integration specification per client - Planning package
@@ -56,7 +57,7 @@ Status: **Done** (with evidence) · **In progress** · **Planned** · **Planning
   - 5.1 Offline test suite for the business rules - Done
   - 5.2 Continuous integration and security workflows - Done
   - 5.3 Threat model - Done (prototype; production section is a design)
-  - 5.4 Repository protections (protected main, scanning, private reporting) - In progress
+  - 5.4 Repository protections (protected main, scanning, private reporting) - Done
   - 5.5 Independent review records (pre-commit, CTO-level audit per release) - In progress
   - 5.6 Live security check reports - In progress
   - 5.7 Server and database access tests, load test - Planning package
@@ -89,7 +90,7 @@ flowchart TD
   P --> E7["7 Hosting and operations"]
   P --> E8["8 Pilot and rollout"]
   E1 --> E11["1.1 Plan"] & E12["1.2 WBS"] & E13["1.3 G1 sign-off"] & E14["1.4 G3, G5 sign-off"] & E15["1.5 Reports"]
-  E2 --> E21["2.1 Partner pages"] & E22["2.2 Working demo"] & E23["2.3 Rule module"] & E24["2.4 Demo data"] & E25["2.5 Design system"] & E26["2.6 Revisions"]
+  E2 --> E21["2.1 Partner pages"] & E22["2.2 Working demo"] & E23["2.3 Rule module"] & E24["2.4 Demo data"] & E25["2.5 Design system"] & E26["2.6 Revisions"] & E27["2.7 Feedback page"]
   E3 --> E31["3.1 Requirements"] & E32["3.2 Flowcharts"] & E33["3.3 ADRs"] & E34["3.4 Data model"] & E35["3.5 DPIA"] & E36["3.6 Integrations"]
   E4 --> E41["4.1 Sign-in"] & E42["4.2 Server API"] & E43["4.3 Database"] & E44["4.4 Front end"] & E45["4.5 Offline"] & E46["4.6 Notifications"] & E47["4.7 Connections"]
   E5 --> E51["5.1 Tests"] & E52["5.2 CI"] & E53["5.3 Threat model"] & E54["5.4 Repo protections"] & E55["5.5 Reviews"] & E56["5.6 Security checks"] & E57["5.7 Access and load tests"]
@@ -168,7 +169,7 @@ Owners follow the RACI table in [PROJECT_PLAN.md](PROJECT_PLAN.md#5-roles-raci-r
 | Field | Entry |
 |---|---|
 | Type | Control account |
-| Owner | Midnight Crew Group accountable (appoints the legal adviser); Peter Manda responsible for 6.1 and the technical controls |
+| Owner | Client accountable (appoints the legal adviser); Peter Manda responsible for 6.1 and the technical controls |
 | Description | Confirmation of legal duties and the documents they require. Not legal advice from Levels Enterprises. |
 | Deliverables | `docs/COMPLIANCE.md`, adviser's confirmation, operator agreement, privacy notice |
 | Acceptance criteria | Adviser's written confirmation before G4 |
@@ -190,7 +191,7 @@ Owners follow the RACI table in [PROJECT_PLAN.md](PROJECT_PLAN.md#5-roles-raci-r
 | Field | Entry |
 |---|---|
 | Type | Planning package |
-| Owner | Midnight Crew Group accountable; pilot retailer responsible for store staff |
+| Owner | Client accountable; pilot retailer responsible for store staff |
 | Description | Known: one pilot store, baseline and results measures (listed on the References page), waves after. Not yet known: which retailer and store. |
 | Acceptance criteria | G4 and G5 signed |
 | Status | Planning package |
@@ -201,31 +202,32 @@ Owners follow the RACI table in [PROJECT_PLAN.md](PROJECT_PLAN.md#5-roles-raci-r
 |---|---|---|---|---|---|
 | 1.1 | Peter Manda | Project plan | Read and accepted by the client at G1 | `docs/PROJECT_PLAN.md` | Done |
 | 1.2 | Peter Manda | WBS | Checklist in the WBS skill passed | this file | Done |
-| 1.3 | Midnight Crew Group | G1 sign-off sheet, completed | Every line marked, signed | `docs/CLIENT_SIGN_OFF.md` (blank) | In progress |
+| 1.3 | Client | G1 sign-off sheet, completed | Every line marked, signed | `docs/CLIENT_SIGN_OFF.md` (blank) | In progress |
 | 2.1.1 | Peter Manda | `site/index.html` and eight partner pages | One page per question group in the client's list; placeholders marked | `site/*.html` | Done |
-| 2.1.2 | Midnight Crew Group | Facts for items C1 to C11 | No "To be supplied" box left | `docs/CLIENT_SIGN_OFF.md` section C | Planned |
+| 2.1.2 | Client | Facts for items C1 to C11 | No "To be supplied" box left | `docs/CLIENT_SIGN_OFF.md` section C | Planned |
 | 2.2.1 to 2.2.7 | Peter Manda | Demo screens | Flows A1 to A9 in the sign-off sheet work; browser check shows no errors | `site/demo/`, `site/js/app.js` | Done |
-| 2.3 | Peter Manda | `site/js/logic.js` | 10 offline tests pass in CI on Node 20 and 22 | `tests/logic.test.js` | Done |
+| 2.3 | Peter Manda | `site/js/logic.js` | Its offline tests in `tests/logic.test.js` pass in CI on Node 20 and 22 | `tests/logic.test.js` | Done |
 | 2.4 | Peter Manda | `site/js/demo-data.js` | Made up only; dates relative to today | ADR 0003 | Done |
 | 2.5 | Peter Manda | `site/css/style.css` | Checked at 2560 and 390 pixels wide | ADR 0005 | Done |
 | 2.6 | Peter Manda | Revised prototype | Client's change requests closed | - | Planning package |
+| 2.7 | Peter Manda | `site/feedback.html`, Suggest a change on every page | Every sign-off question answerable on a phone; the WhatsApp message carries every change, note (including one typed but not added) and fact (tests); the long-message fallback still to be tried on a real phone | `tests/feedback.test.js`, ADR 0007 | Done |
 | 3.1 | Peter Manda | Requirements | Each has an ID and acceptance test | `docs/REQUIREMENTS.md` | Done (prototype level) |
 | 3.2 | Peter Manda | Flowcharts | Each process matches a demo screen | `docs/FLOWCHARTS.md` | Done |
-| 3.3 | Peter Manda | ADRs 0001 to 0006 | Index current | `docs/adr/` | In progress |
+| 3.3 | Peter Manda | ADRs 0001 to 0007 | Index current | `docs/adr/` | In progress |
 | 5.1 | Peter Manda | Rule tests | Cover expiry, recall, variance, two-person rule, store visibility | `tests/` | Done |
 | 5.2 | Peter Manda | Workflows | Actions pinned to SHAs; run on every pull request | `.github/workflows/` | Done |
 | 5.3 | Peter Manda | Threat model | Each threat has control and test | `docs/THREAT_MODEL.md` | Done |
-| 5.4 | Peter Manda | Protected `main`, secret scanning, Dependabot, private reporting | Settings confirmed through the GitHub API | Secret scanning with push protection, Dependabot alerts and updates, private reporting on since 21 December 2026; branch protection set after the first pull request's checks | In progress |
+| 5.4 | Peter Manda | Protected `main`, secret scanning, Dependabot, private reporting | Settings confirmed through the GitHub API | Secret scanning with push protection, Dependabot alerts and updates, and private reporting on since 21 December 2026; `main` protected with six required checks, administrators included, since 21 December 2026 | Done |
 | 5.5 | Peter Manda | Review records | Independent review before commit; CTO-level audit before each push to `main` | - | In progress |
 | 5.6 | Peter Manda | Live security check report | Findings fixed or accepted | - | In progress |
 | 6.1 | Peter Manda | Compliance plan | Adviser review in 6.2 | `docs/COMPLIANCE.md` | Done (planning level) |
-| 6.2 | Midnight Crew Group | Adviser's written confirmation | Received before G4 | - | Planned |
+| 6.2 | Client | Adviser's written confirmation | Received before G4 | - | Planned |
 | 7.1 | Peter Manda | GitHub Pages site | Smoke test passes; build number in footer | https://levels-enterprises.github.io/stock-management-system/ live with build 576f3b7; deploy run 50811397786 passed | Done |
 
 ## 100% Rule check
 
 - **1 Project management:** plan, WBS, the three client gate records and reports are all the management outputs the plan names.
-- **2 Prototype:** partner pages, the demo screens, the rules they run on, their data, their styling and their revisions are everything in `site/`.
+- **2 Prototype:** partner pages, the demo screens, the rules they run on, their data, their styling, the feedback page and the revisions are everything in `site/`.
 - **3 Requirements and design:** requirements, process flows, decisions, data model, privacy assessment and integration specifications are every design output named for gate G2.
 - **4 Production platform:** sign-in, server, database, front end, offline counting, notifications and connections cover every requirement marked MVP or Later.
 - **5 Quality and security assurance:** tests, pipelines, threat model, repository settings, reviews, live checks and production-level tests are every assurance activity in the plan and the engineering standard.
@@ -240,3 +242,4 @@ Owners follow the RACI table in [PROJECT_PLAN.md](PROJECT_PLAN.md#5-roles-raci-r
 |---|---|---|
 | 21 December 2026 | WBS created | Project initiation, with the prototype built |
 | 21 December 2026 | 7.1 Done; 5.4 evidence added | First deploy passed its smoke test; repository security settings switched on |
+| 21 December 2026 | 2.7 added and Done; 5.4 Done; client name replaced by a placeholder | Peter shares the prototype on WhatsApp and asked that the client not be named (ADR 0007) |

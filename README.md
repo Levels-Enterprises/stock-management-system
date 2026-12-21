@@ -1,9 +1,10 @@
 # Retail Stock Management Platform
 
-A subscription platform that helps retailers keep expired and recalled stock off their shelves, verify stock counts, and prove who checked and authorised each step, from one store to a national chain. Built by Levels Enterprises for Midnight Crew Group (Pty) Ltd.
+A subscription platform that helps retailers keep expired and recalled stock off their shelves, verify stock counts, and prove who checked and authorised each step, from one store to a national chain. Built by Levels Enterprises as a prototype for client review.
 
 **Prototype:** https://levels-enterprises.github.io/stock-management-system/
 **Working demo:** https://levels-enterprises.github.io/stock-management-system/demo/
+**Give feedback:** https://levels-enterprises.github.io/stock-management-system/feedback.html
 
 > This is a prototype for client review. The demo uses made-up stores, products and people, keeps its data only in your browser, and has no real sign-in. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for what comes next.
 
@@ -19,6 +20,8 @@ A subscription platform that helps retailers keep expired and recalled stock off
 | Multi-store monitoring | Head office sees every branch side by side |
 
 The site also has partner pages answering the questions a retailer asks a new supplier: business, platform, compliance, delivery capacity, pricing, social responsibility, references, and contracts and support.
+
+The **Feedback page** is the client's review sheet as a phone-friendly form: Accept or Needs a change for each question, notes on any page (every page has a **Suggest a change** button), and one button that sends everything as a WhatsApp message.
 
 ## Quick start
 
@@ -41,6 +44,9 @@ site/                 The static site GitHub Pages serves
   js/app.js           Demo screens
   js/dom.js           Safe element builder and CSV export
   js/demo-data.js     Made-up demo data
+  feedback.html       The client's review form
+  js/signoff-items.js The review questions (also in docs/CLIENT_SIGN_OFF.md)
+  js/feedback.js      Builds the WhatsApp message, tested
 tests/                Offline tests for the business rules
 docs/                 Plan, WBS, flowcharts, requirements, compliance, threat model, ADRs, sign-off
 .github/              CI, security, CodeQL, Pages deploy, Dependabot, templates

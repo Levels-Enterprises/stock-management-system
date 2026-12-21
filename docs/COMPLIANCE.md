@@ -6,7 +6,7 @@ This page lists the South African laws that are likely to apply to the platform 
 
 | Law | Why it applies | What the platform does | Confirm with adviser |
 |---|---|---|---|
-| Protection of Personal Information Act 4 of 2013 (POPIA) | The platform holds staff names, roles and activity, which is personal information | Collect only what accountability needs; access by role and store; encryption in transit and at rest; activity log retention period agreed per client; support for access and correction requests | Whether Midnight Crew Group is an operator for each retailer (the retailer being the responsible party), the content of the operator agreement (POPIA sections 20 and 21 cover operators, to be confirmed), breach notification duties, and cross-border transfer rules if data is hosted outside South Africa |
+| Protection of Personal Information Act 4 of 2013 (POPIA) | The platform holds staff names, roles and activity, which is personal information | Collect only what accountability needs; access by role and store; encryption in transit and at rest; activity log retention period agreed per client; support for access and correction requests | Whether the client is an operator for each retailer (the retailer being the responsible party), the content of the operator agreement (POPIA sections 20 and 21 cover operators, to be confirmed), breach notification duties, and cross-border transfer rules if data is hosted outside South Africa |
 | Cybercrimes Act 19 of 2020 | Duties for electronic communications service providers and financial institutions to report certain offences | Incident response plan; logs kept to support an investigation | Whether the reporting duty applies to a software provider of this kind |
 | Electronic Communications and Transactions Act 25 of 2002 (ECTA) | Electronic records and sign-offs used as evidence of checks and recalls | Activity log is append-only, time-stamped and tied to an individual account | Whether the log meets the Act's tests for reliability of a data message used as evidence |
 | Consumer Protection Act 68 of 2008 (CPA) | Applies to the retailer, not the software: unsafe goods, product recalls and liability | Recall module and records that show when each store removed the stock | Which recall records a retailer must keep, and for how long |
@@ -16,7 +16,7 @@ This page lists the South African laws that are likely to apply to the platform 
 
 ## Supplier compliance the partner pages ask for
 
-These are facts about Midnight Crew Group, supplied by them, and shared privately when certificates are needed: Companies and Intellectual Property Commission (CIPC) registration, Broad-Based Black Economic Empowerment (B-BBEE) level under the B-BBEE Act 53 of 2003, tax compliance status from the South African Revenue Service (SARS), value-added tax (VAT) registration, and Central Supplier Database (CSD) registration for public-sector clients.
+These are facts about the client company, supplied by the client, and shared privately when certificates are needed: Companies and Intellectual Property Commission (CIPC) registration, Broad-Based Black Economic Empowerment (B-BBEE) level under the B-BBEE Act 53 of 2003, tax compliance status from the South African Revenue Service (SARS), value-added tax (VAT) registration, and Central Supplier Database (CSD) registration for public-sector clients.
 
 ## Data protection design (privacy by design)
 
