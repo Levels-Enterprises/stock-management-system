@@ -30,6 +30,7 @@ The demo keeps its data in your own browser. Use **Reset demo** to start again a
 | B6 | Reasons for removal | Expired, recall, damaged | |
 | B7 | Departments | Dairy, bakery, fresh produce, butchery, grocery, health and beauty | |
 | B8 | "Use by" and "best before" handled differently? | Not yet: one date per batch | |
+| B9 | May a department manager authorise only their own department? | No: any department in their own store | |
 
 ## C. Partner pages: facts only Midnight Crew Group can supply
 

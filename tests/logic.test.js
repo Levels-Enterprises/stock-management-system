@@ -13,6 +13,7 @@ import {
   canSeeStore,
   formatZAR,
   todayInSouthAfrica,
+  countStillMatches,
 } from "../site/js/logic.js";
 import { csvCell } from "../site/js/dom.js";
 
@@ -102,4 +103,10 @@ test("exported CSV cells cannot carry a spreadsheet formula", () => {
   assert.equal(csvCell("@SUM(A1)"), "'@SUM(A1)");
   assert.equal(csvCell('say "hi", then\r\nleave'), '"say ""hi"", then\r\nleave"');
   assert.equal(csvCell(12), "12");
+});
+
+test("a count cannot be approved once the stock it was taken from has changed", () => {
+  const lines = [{ lineId: "A", expected: 10, counted: 8 }];
+  assert.equal(countStillMatches(lines, () => 10), true);
+  assert.equal(countStillMatches(lines, () => 7), false);
 });

@@ -4,6 +4,11 @@ All notable changes are recorded here, following [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Changed
+- A stale stock count is refused at approval by a tested rule (`countStillMatches`), and saved demo data with malformed recalls or counts is replaced.
+- The compliance page describes the review that happens today accurately.
+- Sign-off sheet asks whether department managers may authorise only their own department (B9).
+
 ### Added
 - Working demo: expiry tracking, product recalls, stock counts, two-person authorisation, activity log, reports with CSV export, and a head office view of all stores.
 - Partner pages answering the questions a retailer asks a supplier, with placeholders for facts the client supplies.

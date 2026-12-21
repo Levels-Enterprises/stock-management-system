@@ -3,7 +3,7 @@
 import {
   expiryStatus, daysUntil, onHand, recallMatches, recallOutstanding, variance,
   countNeedsReview, canAuthorise, canSeeStore, lineValueCents, formatZAR, storeSummary, ROLE_RANK,
-  todayInSouthAfrica, addDays,
+  todayInSouthAfrica, addDays, countStillMatches,
 } from "./logic.js";
 import { STORES, DEPARTMENTS, USERS, ROLE_LABEL, seed } from "./demo-data.js";
 import { h, clear, downloadCsv } from "./dom.js";
@@ -30,8 +30,9 @@ function isValid(saved) {
   const lineIds = new Set(saved.lines.map((l) => l.id));
   return saved.lines.every((l) => skus.has(l.sku) && Number.isInteger(l.qty) && /^\d{4}-\d{2}-\d{2}$/.test(l.expiry))
     && saved.removals.every((r) => lineIds.has(r.lineId) && Number.isInteger(r.qty))
-    && saved.recalls.every((r) => skus.has(r.sku) && Array.isArray(r.batches))
-    && saved.counts.every((c) => Array.isArray(c.lines) && c.lines.every((x) => lineIds.has(x.lineId)));
+    && saved.recalls.every((r) => skus.has(r.sku) && Array.isArray(r.batches) && r.batches.every((b) => typeof b === "string"))
+    && saved.counts.every((c) => Array.isArray(c.lines)
+      && c.lines.every((x) => lineIds.has(x.lineId) && Number.isInteger(x.expected) && Number.isInteger(x.counted)));
 }
 
 function load() {
@@ -254,9 +255,7 @@ const views = {
     const decide = (item, kind, approve) => {
       const check = canAuthorise(item, user);
       if (!check.ok) return toast(check.reason);
-      // A count is only valid against the stock it was taken from. If the shelf
-      // quantity has changed since, the difference no longer holds: recount.
-      if (approve && kind === "count" && item.lines.some((x) => removable(lineById(x.lineId)) !== x.expected)) {
+      if (approve && kind === "count" && !countStillMatches(item.lines, (id) => removable(lineById(id)))) {
         return toast("Stock has changed since this count was taken. Reject it and ask for a recount.");
       }
       item.status = approve ? (kind === "count" ? "accepted" : "authorised") : "rejected";
