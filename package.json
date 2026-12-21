@@ -1,0 +1,22 @@
+{
+  "name": "stock-management-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Retail stock management prototype: expiry, recalls, stock verification and staff accountability across stores.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.js",
+    "audit": "npm audit --audit-level=high",
+    "check": "npm run lint && npm test && npm run audit",
+    "dev": "python3 -m http.server 8000 -d site"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0"
+  }
+}

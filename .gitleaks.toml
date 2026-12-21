@@ -1,0 +1,4 @@
+title = "stock-management-system"
+
+[extend]
+useDefault = true

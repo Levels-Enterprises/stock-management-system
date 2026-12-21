@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Settings and secrets: only the example is committed
+.env*
+!.env.example
+
+# Local notes and assistant instructions
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Logs and editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test and tool output
+coverage/
+.gitleaks-report.json
