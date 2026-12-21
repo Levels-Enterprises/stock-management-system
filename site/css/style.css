@@ -193,3 +193,16 @@ tr:last-child td { border-bottom: 0; }
 #app-main { padding-bottom: 5rem; }
 .content { padding-bottom: 5rem; }
 .fb-warning { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: .6rem .9rem; border-radius: 0 8px 8px 0; margin-top: .8rem; }
+
+/* Footer at the bottom of the window on short pages: the page is a column and
+   the main content takes the spare height. */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
+
+/* The vertical rhythm between stacked sections must not push grid columns
+   down: the second card in a row would start lower than the first. */
+.content:is(.grid-2, .grid-3, .grid-4) > * + * { margin-top: 0; }
+
+/* Keep the footer's links clear of the floating Suggest a change button. */
+.site-footer { padding-right: calc(var(--pad-x) + 11rem); }
+@media (max-width: 700px) { .site-footer { padding-right: var(--pad-x); padding-bottom: 5.5rem; } }
