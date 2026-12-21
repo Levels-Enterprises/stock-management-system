@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes are recorded here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Working demo: expiry tracking, product recalls, stock counts, two-person authorisation, activity log, reports with CSV export, and a head office view of all stores.
+- Partner pages answering the questions a retailer asks a supplier, with placeholders for facts the client supplies.
+- Business rules in one module with offline tests.
+- Planning: project plan, work breakdown structure, flowcharts, requirements, compliance plan, threat model, architecture decision records and the client sign-off sheet.
+- Continuous integration, security scanning, CodeQL, Dependabot and the GitHub Pages deploy workflow.

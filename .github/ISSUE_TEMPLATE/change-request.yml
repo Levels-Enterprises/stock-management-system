@@ -1,0 +1,21 @@
+name: Change request
+description: A change to the prototype or the plan, for example from client feedback.
+labels: ["change request"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Where did this come from?
+      description: For example "Client sign-off item B3" or "Pilot store feedback".
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How will we know it is done?
