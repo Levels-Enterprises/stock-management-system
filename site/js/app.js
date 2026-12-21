@@ -22,7 +22,7 @@ let user = USERS.find((u) => u.id === localStorage.getItem(USER_KEY)) || USERS[0
 // can write to this browser storage, so anything that does not fit the demo's
 // shape is replaced with fresh demo data.
 function isValid(saved) {
-  if (!saved || saved.version !== 1 || typeof saved.seededOn !== "string") return false;
+  if (!saved || saved.version !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(saved.seededOn)) return false;
   for (const key of ["products", "lines", "removals", "counts", "recalls", "audit"]) {
     if (!Array.isArray(saved[key])) return false;
   }
@@ -254,6 +254,11 @@ const views = {
     const decide = (item, kind, approve) => {
       const check = canAuthorise(item, user);
       if (!check.ok) return toast(check.reason);
+      // A count is only valid against the stock it was taken from. If the shelf
+      // quantity has changed since, the difference no longer holds: recount.
+      if (approve && kind === "count" && item.lines.some((x) => removable(lineById(x.lineId)) !== x.expected)) {
+        return toast("Stock has changed since this count was taken. Reject it and ask for a recount.");
+      }
       item.status = approve ? (kind === "count" ? "accepted" : "authorised") : "rejected";
       if (approve && kind === "count") applyCount(item);
       item.authorisedBy = user.id;
