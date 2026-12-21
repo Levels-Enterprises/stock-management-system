@@ -375,6 +375,9 @@ function render() {
     if (id === "stores" && ROLE_RANK[user.role] < ROLE_RANK.head_office) continue;
     nav.append(h("a", { href: `#${id}`, "aria-current": id === view ? "page" : null }, label));
   }
+  const suggest = document.getElementById("suggest-change");
+  const screenLabel = NAV.find(([id]) => id === view)[1];
+  if (suggest) suggest.href = `../feedback.html?from=demo&screen=${encodeURIComponent(screenLabel)}#notes`;
   const main = clear(document.getElementById("app-main"));
   main.append(...views[view]());
   main.focus({ preventScroll: true });

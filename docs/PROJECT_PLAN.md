@@ -1,7 +1,7 @@
 # Project plan
 
 **Project:** Retail Stock Management Platform
-**Client:** Midnight Crew Group (Pty) Ltd
+**Client:** [Company name] (named in private records only)
 **Delivery:** Levels Enterprises
 **Status:** Phase 1, prototype for client review
 **Last updated:** 21 December 2026
@@ -12,11 +12,11 @@ This plan follows the usual project management structure (the Project Management
 
 ## 1. Why this project exists
 
-Retailers lose money and put shoppers at risk when expired or recalled stock stays on the shelf. In many stores the checks are on paper, so it is hard to prove who checked what, and head office cannot see across branches. Midnight Crew Group wants to offer retailers a subscription platform that fixes this.
+Retailers lose money and put shoppers at risk when expired or recalled stock stays on the shelf. In many stores the checks are on paper, so it is hard to prove who checked what, and head office cannot see across branches. the client wants to offer retailers a subscription platform that fixes this.
 
 ## 2. Goal of the current phase
 
-Give Midnight Crew Group a working prototype they can click through, share with prospective retail partners, and either accept or send back with changes. Accepting the prototype (gate G1) is the decision that releases the design and build phases.
+Give the client a working prototype they can click through, share with prospective retail partners, and either accept or send back with changes. Accepting the prototype (gate G1) is the decision that releases the design and build phases.
 
 ## 3. Scope
 
@@ -47,18 +47,18 @@ Real sign-in, a server or database, connections to point-of-sale or stock system
 | Phase | Output | Gate | Who signs the gate |
 |---|---|---|---|
 | 0. Initiation | Repository, plan, WBS, flowcharts, ADRs | - | Levels Enterprises |
-| 1. Prototype | Working demo and partner pages on GitHub Pages | **G1** prototype accepted | Midnight Crew Group |
+| 1. Prototype | Working demo and partner pages on GitHub Pages | **G1** prototype accepted | Client |
 | 2. Design | Data model, sign-in and roles, hosting choice, data protection impact assessment, integration scope | **G2** independent architecture and security review passed | Levels Enterprises reviewer |
-| 3. Build minimum viable product (MVP) | Server, database with access rules, real sign-in, staging environment | **G3** client accepts on staging | Midnight Crew Group |
+| 3. Build minimum viable product (MVP) | Server, database with access rules, real sign-in, staging environment | **G3** client accepts on staging | Client |
 | 4. Pilot | One live store, training, baseline measures | **G4** pilot results reviewed, live security check, production audit passed | Both |
-| 5. Production rollout | Stores added in waves | **G5** sign-off per wave | Midnight Crew Group |
+| 5. Production rollout | Stores added in waves | **G5** sign-off per wave | Client |
 | 6. Support | Service level agreement, monthly report, improvements | Monthly review | Both |
 
 Dates for phases 2 to 6 are set after G1, once the client has confirmed the scope. They are not guessed here.
 
 ## 5. Roles (RACI: responsible, accountable, consulted, informed)
 
-| Activity | Levels Enterprises | Midnight Crew Group | Pilot retailer |
+| Activity | Levels Enterprises | Client | Pilot retailer |
 |---|---|---|---|
 | Prototype and partner pages | R, A | C | - |
 | Company facts on partner pages (registration, B-BBEE, pricing) | C | R, A | - |
@@ -76,7 +76,7 @@ The full list, with the demo screen for each, is in [CLIENT_SIGN_OFF.md](CLIENT_
 
 | Risk | Effect | Response |
 |---|---|---|
-| Partner pages are shared before the placeholders are filled | A retailer sees missing facts | The pages mark each gap clearly; do not share widely until Midnight Crew Group supplies the facts |
+| Partner pages are shared before the placeholders are filled | A retailer sees missing facts | The pages mark each gap clearly; do not share widely until the client supplies the facts |
 | Rules in the prototype are taken as secure | False sense of security | Banner on every page; ADR 0004 moves every rule to the server in phase 3 |
 | Staff personal information mishandled in production | POPIA breach, loss of trust | Data protection impact assessment in phase 2; data processing agreement with each retailer; minimum data |
 | Retailer systems differ widely | Integration delays | Integrations scoped per client after G1, never promised in general |

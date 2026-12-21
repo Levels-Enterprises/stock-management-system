@@ -4,7 +4,7 @@ Date: 21 December 2026. Status: Accepted.
 
 ## Context
 
-Midnight Crew Group needs a prototype they can open on any device, click through and share with prospective retail partners, before any money is spent on servers. Hosting must be free. The Levels-Enterprises organisation is on GitHub's free plan, where GitHub Pages serves only public repositories.
+The client needs a prototype they can open on any device, click through and share with prospective retail partners, before any money is spent on servers. Hosting must be free. The Levels-Enterprises organisation is on GitHub's free plan, where GitHub Pages serves only public repositories.
 
 ## Decision
 
