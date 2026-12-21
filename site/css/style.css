@@ -1,0 +1,160 @@
+/* Design tokens. The dark cards follow the client's concept image; the colours
+   for status (good, warning, bad) are kept apart from the brand accent so that
+   a warning never looks like decoration. Recorded in docs/adr/0005. */
+:root {
+  --ink: #0e1116;
+  --surface-dark: #181c22;
+  --card-dark: #232830;
+  --line-dark: #333a44;
+  --text-on-dark: #f2f4f7;
+  --muted-on-dark: #a8b0bc;
+
+  --page: #f4f6f8;
+  --card: #ffffff;
+  --line: #dde2e8;
+  --text: #1a1f27;
+  --muted: #5b6573;
+
+  --accent: #2f9e6e;
+  --accent-strong: #1f7a52;
+  --good: #2f9e6e;
+  --warn: #b7791f;
+  --warn-bg: #fdf3e1;
+  --bad: #c2362b;
+  --bad-bg: #fbe9e7;
+  --soon-bg: #eef4fb;
+  --soon: #2b5f9e;
+
+  --radius: 14px;
+  --gap: clamp(1rem, 2vw, 1.75rem);
+  --pad-x: clamp(1rem, 4vw, 4rem);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; font-family: var(--font); color: var(--text); background: var(--page); line-height: 1.55; font-size: 1rem; }
+a { color: var(--accent-strong); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+img, svg { max-width: 100%; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.3rem, 2vw, 1.75rem); }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 1rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: #fff; padding: .5rem 1rem; }
+
+/* Prototype banner: always visible so nobody mistakes the demo for a live system. */
+.proto-banner { background: #fff4d6; color: #5c4300; text-align: center; padding: .45rem var(--pad-x); font-size: .9rem; border-bottom: 1px solid #f0d78c; }
+
+/* Header and navigation */
+.site-header { background: var(--ink); color: var(--text-on-dark); padding: .9rem var(--pad-x); display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+.brand { color: var(--text-on-dark); text-decoration: none; font-weight: 700; font-size: 1.1rem; display: flex; gap: .6rem; align-items: center; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; color: #fff; font-weight: 800; }
+.site-nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+.site-nav a { color: var(--muted-on-dark); text-decoration: none; padding: .4rem .7rem; border-radius: 8px; font-size: .95rem; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text-on-dark); background: var(--card-dark); }
+
+/* Hero */
+.hero { background: var(--surface-dark); color: var(--text-on-dark); padding: clamp(2.5rem, 6vw, 5rem) var(--pad-x); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: calc(var(--gap) * 2); align-items: center; }
+.hero p { color: var(--muted-on-dark); font-size: 1.15rem; max-width: 60ch; }
+.hero .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: .8rem; letter-spacing: .08em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+
+/* Buttons */
+.btn { display: inline-block; border: 0; cursor: pointer; background: var(--accent); color: #fff; font: inherit; font-weight: 600; padding: .7rem 1.2rem; border-radius: 10px; text-decoration: none; }
+.btn:hover { background: var(--accent-strong); }
+.btn-ghost { background: transparent; color: inherit; border: 1px solid currentColor; }
+.btn-ghost:hover { background: rgba(127, 127, 127, .12); }
+.btn-small { padding: .35rem .7rem; font-size: .88rem; }
+.btn-row { display: inline-flex; gap: .4rem; }
+
+/* Dark feature cards, as in the concept image */
+.cards-dark { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--gap); }
+.card-dark { background: var(--card-dark); border: 1px solid var(--line-dark); border-radius: var(--radius); padding: 1.4rem; color: var(--text-on-dark); }
+.card-dark p { color: var(--muted-on-dark); margin: 0; }
+.card-dark svg { width: 30px; height: 30px; stroke: var(--text-on-dark); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .8rem; }
+
+/* Light content */
+main { display: block; }
+.content { padding: clamp(2rem, 4vw, 3.5rem) var(--pad-x); }
+.content > * + * { margin-top: var(--gap); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--gap); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--gap); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; }
+.card h3 a { text-decoration: none; }
+.card ul { margin: 0; padding-left: 1.2rem; }
+.card li + li { margin-top: .35rem; }
+.page-title { background: var(--surface-dark); color: var(--text-on-dark); padding: clamp(2rem, 4vw, 3rem) var(--pad-x); }
+.page-title p { color: var(--muted-on-dark); max-width: 75ch; margin: 0; font-size: 1.1rem; }
+.qa dt { font-weight: 700; margin-top: 1.1rem; }
+.qa dd { margin: .3rem 0 0; }
+.qa dt:first-child { margin-top: 0; }
+
+/* Information the client still has to supply. Visible on purpose. */
+.todo { display: inline-block; background: var(--warn-bg); color: #6b4700; border: 1px dashed var(--warn); border-radius: 8px; padding: .1rem .5rem; font-size: .92rem; }
+.note { background: var(--soon-bg); border-left: 4px solid var(--soon); padding: .9rem 1.1rem; border-radius: 0 10px 10px 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { background: #eef1f4; font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+
+/* Status badges */
+.badge { display: inline-block; padding: .12rem .55rem; border-radius: 999px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.badge-expired { background: var(--bad-bg); color: var(--bad); }
+.badge-urgent { background: var(--warn-bg); color: #8a5a10; }
+.badge-soon { background: var(--soon-bg); color: var(--soon); }
+.badge-ok { background: #e6f4ed; color: var(--accent-strong); }
+
+/* Footer */
+.site-footer { background: var(--ink); color: var(--muted-on-dark); padding: 2rem var(--pad-x); display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; font-size: .9rem; }
+.site-footer a { color: var(--text-on-dark); }
+
+/* ---------- Demo application ---------- */
+.app-bar { background: var(--surface-dark); color: var(--text-on-dark); padding: .75rem var(--pad-x); display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
+.app-bar label { font-size: .9rem; color: var(--muted-on-dark); display: flex; gap: .5rem; align-items: center; }
+.app-bar select { font: inherit; padding: .35rem .5rem; border-radius: 8px; border: 1px solid var(--line-dark); background: var(--card-dark); color: var(--text-on-dark); }
+#app-nav { display: flex; flex-wrap: wrap; gap: .25rem; background: #fff; border-bottom: 1px solid var(--line); padding: .5rem var(--pad-x); position: sticky; top: 0; z-index: 2; }
+#app-nav a { text-decoration: none; color: var(--muted); padding: .45rem .8rem; border-radius: 8px; font-weight: 500; }
+#app-nav a[aria-current="page"] { background: var(--ink); color: #fff; }
+#app-main { padding: clamp(1rem, 3vw, 2rem) var(--pad-x); display: grid; gap: var(--gap); outline: none; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+.panel .lead { color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.tile { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: .25rem; }
+.tile-value { font-size: 1.8rem; font-weight: 700; }
+.tile-label { color: var(--muted); font-size: .9rem; }
+.tone-bad { border-color: var(--bad); background: var(--bad-bg); }
+.tone-warn { border-color: var(--warn); background: var(--warn-bg); }
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.filters select, .stack-form select, .stack-form input, .inline-form input, td input { font: inherit; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.inline-form { display: inline-flex; gap: .4rem; align-items: center; }
+.inline-form input, td input { width: 6rem; }
+.stack-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .6rem; align-items: center; }
+.empty, .muted { color: var(--muted); }
+.muted { font-size: .85rem; }
+.bars { display: grid; gap: .6rem; }
+.bar-row { display: grid; grid-template-columns: minmax(120px, 200px) 1fr minmax(110px, auto); gap: .8rem; align-items: center; }
+.bar-track { background: #eef1f4; border-radius: 6px; height: 14px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+.bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+#toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: .8rem 1.2rem; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); max-width: min(90vw, 560px); z-index: 20; }
+.muted-on-dark{color:var(--muted-on-dark);font-size:.88rem}
+
+/* Even rows: six modules as 3 x 2, eight partner questions as 4 x 2. */
+.hero .cards-dark { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 1200px) { .grid-4, .hero .cards-dark { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid-4, .hero .cards-dark { grid-template-columns: 1fr; } }
+
+/* Small screens: let panels shrink so tables scroll inside them instead of the page. */
+#app-main > * { min-width: 0; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.app-bar select { max-width: 100%; }
+@media (max-width: 600px) { .tile-value { font-size: 1.4rem; } }
