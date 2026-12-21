@@ -89,6 +89,12 @@ export function countNeedsReview(countLines, tolerancePercent = 2) {
   return countLines.some((l) => Math.abs(variance(l.expected, l.counted).percent) > tolerancePercent);
 }
 
+// A count can only be approved against the stock it was taken from. If the
+// expected quantity of any line has changed since, the count is out of date.
+export function countStillMatches(countLines, expectedNow) {
+  return countLines.every((x) => expectedNow(x.lineId) === x.expected);
+}
+
 // Two-person rule (maker-checker): the person who records a removal or count may
 // never authorise it, the authoriser must hold at least the required role, and a
 // store-level authoriser must belong to the same store.

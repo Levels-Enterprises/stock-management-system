@@ -66,7 +66,7 @@ Status: **Done** (with evidence) · **In progress** · **Planned** · **Planning
   - 6.3 Operator agreement and data processing terms - Planning package
   - 6.4 Privacy notice for staff - Planning package
 - **7 Hosting and operations**
-  - 7.1 GitHub Pages hosting for the prototype - In progress
+  - 7.1 GitHub Pages hosting for the prototype - Done
   - 7.2 Staging environment - Planning package
   - 7.3 Production environment - Planning package
   - 7.4 Monitoring, backups and restore test - Planning package
@@ -215,12 +215,12 @@ Owners follow the RACI table in [PROJECT_PLAN.md](PROJECT_PLAN.md#5-roles-raci-r
 | 5.1 | Peter Manda | Rule tests | Cover expiry, recall, variance, two-person rule, store visibility | `tests/` | Done |
 | 5.2 | Peter Manda | Workflows | Actions pinned to SHAs; run on every pull request | `.github/workflows/` | Done |
 | 5.3 | Peter Manda | Threat model | Each threat has control and test | `docs/THREAT_MODEL.md` | Done |
-| 5.4 | Peter Manda | Protected `main`, secret scanning, Dependabot, private reporting | Settings confirmed through the GitHub API | - | In progress |
+| 5.4 | Peter Manda | Protected `main`, secret scanning, Dependabot, private reporting | Settings confirmed through the GitHub API | Secret scanning with push protection, Dependabot alerts and updates, private reporting on since 21 December 2026; branch protection set after the first pull request's checks | In progress |
 | 5.5 | Peter Manda | Review records | Independent review before commit; CTO-level audit before each push to `main` | - | In progress |
 | 5.6 | Peter Manda | Live security check report | Findings fixed or accepted | - | In progress |
 | 6.1 | Peter Manda | Compliance plan | Adviser review in 6.2 | `docs/COMPLIANCE.md` | Done (planning level) |
 | 6.2 | Midnight Crew Group | Adviser's written confirmation | Received before G4 | - | Planned |
-| 7.1 | Peter Manda | GitHub Pages site | Smoke test passes; build number in footer | `.github/workflows/pages.yml` | In progress |
+| 7.1 | Peter Manda | GitHub Pages site | Smoke test passes; build number in footer | https://levels-enterprises.github.io/stock-management-system/ live with build 576f3b7; deploy run 50811397786 passed | Done |
 
 ## 100% Rule check
 
@@ -239,3 +239,4 @@ Owners follow the RACI table in [PROJECT_PLAN.md](PROJECT_PLAN.md#5-roles-raci-r
 | Date | Change | Why |
 |---|---|---|
 | 21 December 2026 | WBS created | Project initiation, with the prototype built |
+| 21 December 2026 | 7.1 Done; 5.4 evidence added | First deploy passed its smoke test; repository security settings switched on |
