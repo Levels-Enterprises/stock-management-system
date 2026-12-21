@@ -203,6 +203,7 @@ body > main { flex: 1 0 auto; }
    down: the second card in a row would start lower than the first. */
 .content:is(.grid-2, .grid-3, .grid-4) > * + * { margin-top: 0; }
 
-/* Keep the footer's links clear of the floating Suggest a change button. */
-.site-footer { padding-right: calc(var(--pad-x) + 11rem); }
-@media (max-width: 700px) { .site-footer { padding-right: var(--pad-x); padding-bottom: 5.5rem; } }
+/* Keep the footer's links clear of the floating Suggest a change button, on
+   the pages that have it. */
+body:has(.suggest-change) .site-footer { padding-right: calc(var(--pad-x) + 13rem); }
+@media (max-width: 800px) { body:has(.suggest-change) .site-footer { padding-right: var(--pad-x); padding-bottom: 5.5rem; } }

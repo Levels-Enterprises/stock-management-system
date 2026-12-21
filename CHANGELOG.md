@@ -12,11 +12,11 @@ All notable changes are recorded here, following [Keep a Changelog](https://keep
 - Planning: project plan, work breakdown structure, flowcharts, requirements, compliance plan, threat model, architecture decision records and the client sign-off sheet.
 - Continuous integration, security scanning, CodeQL, Dependabot and the GitHub Pages deploy workflow.
 
-### Fixed
-- The footer sits at the bottom of the window on short pages instead of leaving an empty band below it, the second card in a row no longer starts lower than the first, and the footer links stay clear of the Suggest a change button.
-
 ### Changed
 - The client is no longer named on the site or in the documents; a [Company name] placeholder is shown until the client supplies the name (ADR 0007).
 - A stale stock count is refused at approval by a tested rule (`countStillMatches`), and saved demo data with malformed recalls or counts is replaced.
 - The compliance page describes the review that happens today accurately.
 - Sign-off sheet asks whether department managers may authorise only their own department (B9).
+
+### Fixed
+- The footer sits at the bottom of the window on short pages instead of leaving an empty band below it, the second card in a row no longer starts lower than the first, and the footer links stay clear of the Suggest a change button.
